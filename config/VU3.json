@@ -1,0 +1,16 @@
+{
+  "days": 7, "first_day": "Mo", "processes": 4, "mode": "limit", "n": 10,
+  "doctors": {"Adam": ["surgery"], "Barbora": ["surgery"], "Cyril": ["surgery"],
+              "David": [], "Eva": [], "Filip": [],
+              "Gabriela": ["surgery", "intensive_care"], "Hana": ["anesthesiology"]},
+  "staffing": [{"count": 2}],
+  "rules": [
+    {"type": "qualification", "qualification": "surgery", "count": 1},
+    {"type": "only_with", "who": ["David"], "with": ["Adam", "Gabriela"]},
+    {"type": "not_together", "who": ["Barbora", "Cyril"]},
+    {"type": "cannot", "who": ["Eva"], "days": ["Tu", "Th"]},
+    {"type": "cannot", "who": ["Filip"], "days": ["weekend"]},
+    {"type": "max_in_a_row", "who": ["Gabriela"], "count": 1, "shift": "N"},
+    {"type": "cannot", "who": ["Hana"], "shift": "N"}
+  ]
+}

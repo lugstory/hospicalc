@@ -1,0 +1,13 @@
+{
+  "days": 7, "first_day": "Mo", "processes": 4, "mode": "all", "save_max": 100,
+  "doctors": {"Adam": [], "Barbora": [], "Cyril": [], "David": [], "Eva": []},
+  "staffing": [{"count": 1}],
+  "rules": [
+    {"type": "cannot", "who": ["Adam"], "days": ["Mo", "We"]},
+    {"type": "cannot", "who": ["Barbora"], "days": ["weekend"]},
+    {"type": "cannot", "who": ["Cyril"], "shift": "D"},
+    {"type": "min", "who": ["David"], "count": 2, "period": "week"},
+    {"type": "max", "who": ["Eva"], "count": 3, "period": "week"},
+    {"type": "no_day_after_night"}
+  ]
+}

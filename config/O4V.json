@@ -1,0 +1,19 @@
+{
+  "days": 28, "first_day": "Mo", "processes": 4, "mode": "limit", "n": 1,
+  "doctors": {"Adam": [], "Barbora": [], "Cyril": [], "David": [], "Eva": [],
+              "Filip": [], "Gabriela": [], "Hana": [], "Ivan": [], "Jana": []},
+  "staffing": [{"shift": "D", "count": 3, "days": ["weekday"]},
+               {"shift": "D", "count": 2, "days": ["weekend"]},
+               {"shift": "N", "count": 2}],
+  "rules": [
+    {"type": "cannot", "who": ["Adam"], "days": [8, 9, 10, 11, 12, 13, 14], "note": "holiday"},
+    {"type": "cannot", "who": ["Barbora"], "days": [1, 8, 15], "note": "Mondays except the last one"},
+    {"type": "cannot", "who": ["Cyril"], "shift": "N", "days": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]},
+    {"type": "max", "who": ["David"], "count": 8, "period": "all"},
+    {"type": "not_together", "who": ["Eva", "Filip"], "days": ["weekday"]},
+    {"type": "max_in_a_row", "who": ["Gabriela"], "count": 3},
+    {"type": "min", "who": ["Hana"], "count": 1, "shift": "D", "period": "week"},
+    {"type": "preference", "who": ["Ivan"], "shift": "N"},
+    {"type": "preference", "who": ["Jana"], "shift": "D"}
+  ]
+}

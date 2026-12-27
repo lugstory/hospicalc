@@ -1,0 +1,9 @@
+{
+  "days": 7, "first_day": "Mo", "processes": 4, "mode": "all",
+  "doctors": {"Adam": [], "Barbora": [], "Cyril": [], "David": [], "Eva": [], "Filip": []},
+  "staffing": [{"count": 2}],
+  "rules": [
+    {"type": "cannot", "who": ["Adam", "Barbora", "Cyril"], "days": ["Fr"], "note": "conference"},
+    {"type": "cannot", "who": ["David"], "days": ["Fr"], "note": "holiday"}
+  ]
+}

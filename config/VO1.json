@@ -1,0 +1,6 @@
+{
+  "days": 2, "first_day": "Mo", "processes": 4, "mode": "all",
+  "doctors": {"Adam": [], "Barbora": []},
+  "staffing": [{"count": 1}],
+  "rules": []
+}
