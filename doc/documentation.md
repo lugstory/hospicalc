@@ -11,7 +11,7 @@
 
 ## 1. Requirements
 
-Assignment: `projekt/zadani.md`. Summary of the functional requirements:
+Summary of the functional requirements:
 
 | ID | Requirement | Where it is met |
 |---|---|---|
@@ -22,7 +22,7 @@ Assignment: `projekt/zadani.md`. Summary of the functional requirements:
 | F5 | Inputs and settings given before the computation, which only starts on request | commands `load`, `start` |
 | F6 | Interactive control even during the computation: start, status, pause, resume, restart, quit | class `App` |
 | F7 | Record of the activity for later analysis, even after an OS crash | logs with `fsync` |
-| F8 | No work done twice, no deadlocks | non-overlapping tasks, timeouts on every wait |
+| F8 | No work done twice, no deadlocks | non-overlapping tasks, no endless waiting |
 | F9 | Something extra | the `why` command – explains why no schedule exists |
 
 ```mermaid
@@ -131,7 +131,7 @@ Backtracking: a slot is filled in and `solver.is_valid` checks the fixed rule an
 | `Value total` (with a lock) | shared number of solutions | the lock makes sure LIMIT N returns exactly N |
 | `Array state, task, tasks_done, nodes, solutions` (no lock) | state of each process for the `status` command | each process writes only to its own index, so no lock is needed |
 
-- **No deadlocks:** every wait has a timeout (`get(timeout=0.2)`, `wait(0.2)`, `join(timeout=5)`), processes check pause and stop every 1000 nodes and they are `daemon` processes.
+- **No deadlocks:** waiting for results, a pause or the end of a process has a timeout (`get(timeout=0.2)`, `wait(0.2)`, `join(timeout=5)`). Workers wait for a task without a timeout, but the queue always ends with one `None` for each process, so nobody waits forever. Processes check pause and stop every 1000 nodes (a node = one combination tried) and they are `daemon` processes.
 - **Restart** does not kill processes by force (`terminate` while a process works with a queue can break the queue). It sets `stop`, waits for the processes and creates brand new queues and events. `quit`, on the other hand, ends the processes immediately (`terminate`, `os._exit`).
 - **Windows (spawn):** the console is under `if __name__ == "__main__"`, the process entry point `start_worker` is a module-level function, and the configuration and `Shared` are passed to the process as arguments. Every process sets up its own logging.
 
@@ -264,7 +264,7 @@ If no single rule is enough, it says the problem is a combination of rules or th
 - Splitting into tasks neither loses nor doubles any solution.
 - R5X has no solution, the problem is on Friday.
 - Invalid configurations raise `ValueError`.
-- Parallel run: VO1 with 4 processes (more processes than tasks), parallel = serial, LIMIT returns exactly N, TIMEOUT ends in time.
+- Parallel run: VO1 with 4 processes (more processes than tasks), parallel = serial, LIMIT returns exactly N, TIMEOUT ends in time (also with 20 doctors and 4 per shift).
 - The tests also pass with `spawn` forced (behaves like Windows).
 
 Results (8-core PC, 4 processes): VO1 4 solutions (complete), VT2 4 066 278 solutions (complete, 166 s), VU3 10 solutions (limit), O4V 1 solution in under 1 s, R5X 0 solutions (complete) and `why` points to the conference rule. Checked by hand: pause stops the processes, resume, restart (a new run in a new folder) and quit (no process is left running).
