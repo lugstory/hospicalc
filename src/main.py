@@ -143,7 +143,7 @@ class Worker:
             self.shared.stop.set()
 
     def check(self):
-        """Called in every node of the tree; once every 1000 nodes it handles pause and stop."""
+        """Called for every combination tried (= node of the tree); once every 1000 nodes it handles pause and stop."""
         self.nodes += 1
         if self.nodes % 1000 != 0:
             return

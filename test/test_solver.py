@@ -184,6 +184,15 @@ class TestParallel(unittest.TestCase):
         self.assertFalse(run.complete)
         self.assertLess(run.time, 3)
 
+    def test_timeout_works_in_a_large_hospital(self):
+        doctors = {f"L{i:02}": [] for i in range(20)}  # 4 of 20 doctors = 4845 combinations per shift
+        run = self.run_all(Config({"days": 14, "processes": 2, "mode": "timeout", "timeout": 1,
+                                   "doctors": doctors, "staffing": [{"count": 4}],
+                                   "rules": [{"type": "no_day_after_night"}, {"type": "max_in_a_row", "count": 3},
+                                             {"type": "max", "count": 6, "period": "week"}]}))
+        self.assertTrue(run.finished)
+        self.assertLess(run.time, 3)
+
 
 if __name__ == "__main__":
     unittest.main()

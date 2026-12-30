@@ -14,11 +14,11 @@ def search(cfg, schedule, check=None):
     if len(schedule) == len(cfg.slots):
         yield list(schedule)  # a copy, because the schedule keeps changing
         return
-    if check:
-        check()  # pause, stop and node counting – handled by the caller
     count = cfg.slots[len(schedule)][2]
     # combinations => the order of doctors in a shift does not matter, no schedule is found twice
     for people in combinations(cfg.names, count):
+        if check:
+            check()  # pause, stop and node counting – handled by the caller
         schedule.append(people)
         if is_valid(cfg, schedule):
             yield from search(cfg, schedule, check)
